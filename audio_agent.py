@@ -128,6 +128,7 @@ class AudioAgent:
             time.sleep(5)
 
         if status["TranscriptionJob"]["TranscriptionJobStatus"] == "COMPLETED":
+            print(f"Transcription job {job_name} completed successfully.")
             self._load_transcript_from_s3()
         else:
             print(f"Transcription failed. Reason: {status['TranscriptionJob'].get('FailureReason')}")
